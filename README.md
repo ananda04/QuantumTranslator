@@ -87,7 +87,6 @@ To add/mult/div/subtract two arbitrary waveforms, the DSL supports the following
 | `-` | Subtraction |
 | `*` | Multiplication |
 | `/` | Division |
-| `||` | Concatenation |
 
 ---
 
