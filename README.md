@@ -13,15 +13,14 @@ The long-term goal of the project is to provide a lightweight signal programming
 
 Architecture
 The compiler pipeline follows four major stages:
-DSL Input
-    ↓
-Parser
-    ↓
-Waveform Generation Engine
-    ↓
-SCPI Backend
-    ↓
-AWG Instrument
+
+'''mermaid
+graph TD;
+DSL Input -> Parser
+Parser -> Waveform Generation
+Waveform Generation -> SCPI Generation
+SCPI Generation -> AWG Instrument
+'''
 
 To write a specific DSL command, the user can make a ".awg" file a program as shown below 
 DSL command format: <WAVEFORM_TYPE>-<FREQUENCY>-<AMPLITUDE>-<OFFSET>[-<PHASE>]
@@ -36,7 +35,7 @@ ARB-SINE-1kHz-1V-0V#+#ARB-TRI-500Hz-0.5V-0V
 
 To run any file run the two commands compileFile() & run_scpi_file() in this order (An example file "runFile.py" is provided)
 
-'''python
+'''
 scpi = compileFile(fname)
 assert len(scpi) > 0
 cache_file = fname + ".cache.json"
